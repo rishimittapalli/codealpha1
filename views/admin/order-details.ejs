@@ -1,0 +1,68 @@
+<% const pageTitle = 'Order ' + order.order_number; %>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order <%= order.order_number %> | Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <%- include('../partials/header', { pageTitle }) %>
+  <main class="container">
+    <% if (success && success.length) { %>
+      <div class="alert alert-success"><% success.forEach(function(m){ %><p><%= m %></p><% }) %></div>
+    <% } %>
+    <% if (error && error.length) { %>
+      <div class="alert alert-error"><% error.forEach(function(m){ %><p><%= m %></p><% }) %></div>
+    <% } %>
+
+    <a href="/admin/orders" class="back-link">&larr; Back to Orders</a>
+
+    <div class="order-detail-head">
+      <h1><%= order.order_number %></h1>
+      <span class="status-badge status-<%= order.status.toLowerCase() %>"><%= order.status %></span>
+    </div>
+    <p class="page-sub">
+      Customer: <strong><%= order.user_name %></strong> &lt;<%= order.user_email %>&gt; &middot; Placed <%= order.created_at %>
+    </p>
+
+    <table class="checkout-table">
+      <thead><tr><th>Product</th><th>Qty</th><th>Unit Price</th><th>Total</th></tr></thead>
+      <tbody>
+        <% items.forEach(function(it){ %>
+        <tr>
+          <td><%= it.product_name %></td>
+          <td><%= it.quantity %></td>
+          <td>&#8377;<%= it.unit_price.toLocaleString('en-IN') %></td>
+          <td>&#8377;<%= (it.unit_price * it.quantity).toLocaleString('en-IN') %></td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+
+    <div class="order-grand-total">
+      <span>Total</span>
+      <span>&#8377;<%= order.total.toLocaleString('en-IN') %></span>
+    </div>
+
+    <section class="admin-status-box">
+      <h3>Update Status</h3>
+      <form action="/admin/orders/<%= order.id %>/status" method="POST" class="status-form">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <select name="status" class="filter-select">
+          <option value="Confirmed" <%= order.status==='Confirmed'?'selected':'' %>>Confirmed</option>
+          <option value="Processing" <%= order.status==='Processing'?'selected':'' %>>Processing</option>
+          <option value="Shipped" <%= order.status==='Shipped'?'selected':'' %>>Shipped</option>
+          <option value="Delivered" <%= order.status==='Delivered'?'selected':'' %>>Delivered</option>
+          <option value="Cancelled" <%= order.status==='Cancelled'?'selected':'' %>>Cancelled</option>
+        </select>
+        <button type="submit" class="btn btn-primary btn-sm">Update</button>
+      </form>
+    </section>
+  </main>
+  <%- include('../partials/footer') %>
+</body>
+</html>

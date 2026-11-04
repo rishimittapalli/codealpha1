@@ -1,0 +1,54 @@
+<% const pageTitle = 'Order Confirmed'; %>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Confirmed | MarketSquare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <%- include('../partials/header', { pageTitle }) %>
+  <main class="container">
+    <div class="confirm-card">
+      <div class="confirm-check">&#10003;</div>
+      <h1>Your order has been placed successfully!</h1>
+      <p class="confirm-order-no">Order ID: <strong><%= order.order_number %></strong></p>
+
+      <div class="confirm-meta">
+        <div><span class="meta-label">Date</span><span><%= order.created_at %></span></div>
+        <div><span class="meta-label">Status</span><span class="status-badge status-confirmed">Confirmed</span></div>
+        <div><span class="meta-label">Total</span><span class="meta-total">&#8377;<%= order.total.toLocaleString('en-IN') %></span></div>
+      </div>
+
+      <div class="confirm-items">
+        <h3>Items</h3>
+        <table class="checkout-table">
+          <thead><tr><th>Product</th><th>Qty</th><th>Unit Price</th><th>Total</th></tr></thead>
+          <tbody>
+            <% items.forEach(function(it){ %>
+            <tr>
+              <td class="co-product">
+                <img src="<%= it.product_image %>" alt="" class="cart-thumb">
+                <span><%= it.product_name %></span>
+              </td>
+              <td><%= it.quantity %></td>
+              <td>&#8377;<%= it.unit_price.toLocaleString('en-IN') %></td>
+              <td>&#8377;<%= (it.unit_price * it.quantity).toLocaleString('en-IN') %></td>
+            </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="confirm-actions">
+        <a href="/products" class="btn btn-primary">Continue Shopping</a>
+        <a href="/orders" class="btn btn-outline">View My Orders</a>
+      </div>
+    </div>
+  </main>
+  <%- include('../partials/footer') %>
+</body>
+</html>

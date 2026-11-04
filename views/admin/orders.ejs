@@ -1,0 +1,48 @@
+<% const pageTitle = 'All Orders'; %>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All Orders | MarketSquare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <%- include('../partials/header', { pageTitle }) %>
+  <main class="container">
+    <% if (success && success.length) { %>
+      <div class="alert alert-success"><% success.forEach(function(m){ %><p><%= m %></p><% }) %></div>
+    <% } %>
+    <% if (error && error.length) { %>
+      <div class="alert alert-error"><% error.forEach(function(m){ %><p><%= m %></p><% }) %></div>
+    <% } %>
+
+    <h1 class="page-head">All Orders</h1>
+
+    <% if (orders.length === 0) { %>
+      <div class="empty-state"><h3>No orders yet</h3><p>Orders will appear here once customers place them.</p></div>
+    <% } else { %>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead><tr><th>Order No.</th><th>Customer</th><th>Date</th><th>Total</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+            <% orders.forEach(function(o){ %>
+            <tr>
+              <td><strong><%= o.order_number %></strong></td>
+              <td><%= o.user_name %><br><small><%= o.user_email %></small></td>
+              <td><%= o.created_at %></td>
+              <td>&#8377;<%= o.total.toLocaleString('en-IN') %></td>
+              <td><span class="status-badge status-<%= o.status.toLowerCase() %>"><%= o.status %></span></td>
+              <td><a href="/admin/orders/<%= o.id %>" class="btn btn-outline btn-xs">View</a></td>
+            </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    <% } %>
+  </main>
+  <%- include('../partials/footer') %>
+</body>
+</html>

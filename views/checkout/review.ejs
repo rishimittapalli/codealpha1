@@ -1,0 +1,65 @@
+<% const pageTitle = 'Checkout'; %>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout | MarketSquare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <%- include('../partials/header', { pageTitle }) %>
+  <main class="container">
+    <% if (error && error.length) { %>
+      <div class="alert alert-error"><% error.forEach(function(m){ %><p><%= m %></p><% }) %></div>
+    <% } %>
+
+    <h1 class="page-head">Checkout</h1>
+    <p class="page-sub">Review your items and place your order. This is a demo store &mdash; no real payment is processed and no address is collected.</p>
+
+    <div class="checkout-wrap">
+      <div class="checkout-items">
+        <table class="checkout-table">
+          <thead>
+            <tr><th>Product</th><th>Qty</th><th>Price</th><th>Total</th></tr>
+          </thead>
+          <tbody>
+            <% items.forEach(function(item){ %>
+            <tr>
+              <td class="co-product">
+                <img src="<%= item.product.image %>" alt="<%= item.product.name %>" class="cart-thumb">
+                <span><%= item.product.name %></span>
+              </td>
+              <td><%= item.quantity %></td>
+              <td>&#8377;<%= item.product.price.toLocaleString('en-IN') %></td>
+              <td>&#8377;<%= item.lineTotal.toLocaleString('en-IN') %></td>
+            </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+
+      <aside class="checkout-summary">
+        <h3>Order Summary</h3>
+        <div class="summary-row">
+          <span>Items</span>
+          <span><%= items.reduce(function(a,i){return a+i.quantity;},0) %></span>
+        </div>
+        <div class="summary-row summary-total">
+          <span>Total</span>
+          <span>&#8377;<%= total.toLocaleString('en-IN') %></span>
+        </div>
+        <form action="/checkout/place" method="POST">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <button type="submit" class="btn btn-primary btn-block">Place Order</button>
+        </form>
+        <a href="/cart" class="btn btn-ghost btn-block">Back to Cart</a>
+      </aside>
+    </div>
+  </main>
+  <%- include('../partials/footer') %>
+  <script src="/js/main.js"></script>
+</body>
+</html>

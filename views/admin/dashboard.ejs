@@ -1,0 +1,75 @@
+<% const pageTitle = 'Admin Dashboard'; %>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | MarketSquare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <%- include('../partials/header', { pageTitle }) %>
+  <main class="container">
+    <% if (success && success.length) { %>
+      <div class="alert alert-success"><% success.forEach(function(m){ %><p><%= m %></p><% }) %></div>
+    <% } %>
+    <% if (error && error.length) { %>
+      <div class="alert alert-error"><% error.forEach(function(m){ %><p><%= m %></p><% }) %></div>
+    <% } %>
+
+    <div class="admin-head">
+      <h1>Admin Dashboard</h1>
+      <span class="admin-badge">Admin</span>
+    </div>
+
+    <div class="stat-grid">
+      <a href="/admin/products" class="stat-card">
+        <span class="stat-num"><%= productCount %></span>
+        <span class="stat-label">Products</span>
+      </a>
+      <a href="/admin/orders" class="stat-card">
+        <span class="stat-num"><%= orderCount %></span>
+        <span class="stat-label">Orders</span>
+      </a>
+      <div class="stat-card stat-card-muted">
+        <span class="stat-num"><%= userCount %></span>
+        <span class="stat-label">Users</span>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Recent Orders</h2>
+        <a href="/admin/orders" class="link-arrow">View all &rarr;</a>
+      </div>
+      <% if (recentOrders.length === 0) { %>
+        <p class="page-sub">No orders yet.</p>
+      <% } else { %>
+        <div class="orders-list">
+          <% recentOrders.forEach(function(o){ %>
+          <a href="/admin/orders/<%= o.id %>" class="order-card">
+            <div class="order-card-top">
+              <span class="order-no"><%= o.order_number %></span>
+              <span class="status-badge status-<%= o.status.toLowerCase() %>"><%= o.status %></span>
+            </div>
+            <div class="order-card-meta">
+              <span><%= o.user_name %> &middot; <%= o.created_at %></span>
+              <span class="order-total">&#8377;<%= o.total.toLocaleString('en-IN') %></span>
+            </div>
+          </a>
+          <% }) %>
+        </div>
+      <% } %>
+    </section>
+
+    <section class="admin-quick">
+      <a href="/admin/products/add" class="btn btn-primary">Add Product</a>
+      <a href="/admin/products" class="btn btn-outline">Manage Products</a>
+      <a href="/admin/orders" class="btn btn-outline">View Orders</a>
+    </section>
+  </main>
+  <%- include('../partials/footer') %>
+</body>
+</html>

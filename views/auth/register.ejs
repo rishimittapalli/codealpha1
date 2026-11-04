@@ -1,0 +1,41 @@
+<% const pageTitle = 'Register'; %>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register | MarketSquare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <%- include('../partials/header', { pageTitle }) %>
+  <main class="container">
+    <% if (error && error.length) { %>
+      <div class="alert alert-error"><% error.forEach(function(m){ %><p><%= m %></p><% }) %></div>
+    <% } %>
+
+    <div class="auth-card">
+      <h1>Create your account</h1>
+      <p class="auth-sub">Join MarketSquare to place orders and track them.</p>
+      <form action="/register" method="POST" class="auth-form">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <label>Name
+          <input type="text" name="name" value="<%= typeof input !== 'undefined' && input.name ? input.name : '' %>" required maxlength="50">
+        </label>
+        <label>Email
+          <input type="email" name="email" value="<%= typeof input !== 'undefined' && input.email ? input.email : '' %>" required>
+        </label>
+        <label>Password
+          <input type="password" name="password" required minlength="6">
+          <small>At least 6 characters.</small>
+        </label>
+        <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+      </form>
+      <p class="auth-switch">Already have an account? <a href="/login">Log in</a></p>
+    </div>
+  </main>
+  <%- include('../partials/footer') %>
+</body>
+</html>

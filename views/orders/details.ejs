@@ -1,0 +1,56 @@
+<% const pageTitle = 'Order ' + order.order_number; %>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order <%= order.order_number %> | MarketSquare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <%- include('../partials/header', { pageTitle }) %>
+  <main class="container">
+    <% if (error && error.length) { %>
+      <div class="alert alert-error"><% error.forEach(function(m){ %><p><%= m %></p><% }) %></div>
+    <% } %>
+
+    <a href="/orders" class="back-link">&larr; Back to My Orders</a>
+
+    <div class="order-detail-head">
+      <h1><%= order.order_number %></h1>
+      <span class="status-badge status-<%= order.status.toLowerCase() %>"><%= order.status %></span>
+    </div>
+    <p class="page-sub">Placed on <%= order.created_at %></p>
+
+    <table class="checkout-table">
+      <thead><tr><th>Product</th><th>Qty</th><th>Unit Price</th><th>Total</th></tr></thead>
+      <tbody>
+        <% items.forEach(function(it){ %>
+        <tr>
+          <td class="co-product">
+            <img src="<%= it.product_image %>" alt="" class="cart-thumb">
+            <span><%= it.product_name %></span>
+          </td>
+          <td><%= it.quantity %></td>
+          <td>&#8377;<%= it.unit_price.toLocaleString('en-IN') %></td>
+          <td>&#8377;<%= (it.unit_price * it.quantity).toLocaleString('en-IN') %></td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+
+    <div class="order-grand-total">
+      <span>Total</span>
+      <span>&#8377;<%= order.total.toLocaleString('en-IN') %></span>
+    </div>
+
+    <div class="confirm-actions">
+      <a href="/products" class="btn btn-primary">Continue Shopping</a>
+      <a href="/orders" class="btn btn-outline">My Orders</a>
+    </div>
+  </main>
+  <%- include('../partials/footer') %>
+</body>
+</html>

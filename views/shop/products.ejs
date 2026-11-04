@@ -1,0 +1,58 @@
+<% const pageTitle = 'Products'; %>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products | MarketSquare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <%- include('../partials/header', { pageTitle }) %>
+  <main class="container">
+    <% if (success && success.length) { %>
+      <div class="alert alert-success"><% success.forEach(function(m){ %><p><%= m %></p><% }) %></div>
+    <% } %>
+    <% if (error && error.length) { %>
+      <div class="alert alert-error"><% error.forEach(function(m){ %><p><%= m %></p><% }) %></div>
+    <% } %>
+
+    <div class="page-head">
+      <h1>All Products</h1>
+      <p><%= products.length %> item(s) found.</p>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters">
+      <form action="/products" method="GET" class="filter-form">
+        <input type="text" name="q" placeholder="Search products..." value="<%= searchQuery %>" class="search-input" />
+        <select name="category" class="filter-select" onchange="this.form.submit()">
+          <option value="All" <%= selectedCategory==='All'?'selected':'' %>>All categories</option>
+          <% categories.forEach(function(c){ %>
+            <option value="<%= c %>" <%= selectedCategory===c?'selected':'' %>><%= c %></option>
+          <% }) %>
+        </select>
+        <button type="submit" class="btn btn-primary btn-sm">Search</button>
+        <a href="/products" class="btn btn-outline btn-sm">Reset</a>
+      </form>
+    </div>
+
+    <% if (products.length === 0) { %>
+      <div class="empty-state">
+        <h3>No products found</h3>
+        <p>Try a different search or category.</p>
+      </div>
+    <% } else { %>
+      <div class="product-grid">
+        <% products.forEach(function(p){ %>
+          <%- include('../partials/product-card', { p }) %>
+        <% }) %>
+      </div>
+    <% } %>
+  </main>
+  <%- include('../partials/footer') %>
+  <script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<% const pageTitle = 'My Orders'; %>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Orders | MarketSquare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <%- include('../partials/header', { pageTitle }) %>
+  <main class="container">
+    <% if (success && success.length) { %>
+      <div class="alert alert-success"><% success.forEach(function(m){ %><p><%= m %></p><% }) %></div>
+    <% } %>
+    <% if (error && error.length) { %>
+      <div class="alert alert-error"><% error.forEach(function(m){ %><p><%= m %></p><% }) %></div>
+    <% } %>
+
+    <h1 class="page-head">My Orders</h1>
+
+    <% if (orders.length === 0) { %>
+      <div class="empty-state">
+        <h3>No orders yet</h3>
+        <p>When you place an order, it will appear here.</p>
+        <a href="/products" class="btn btn-primary">Start Shopping</a>
+      </div>
+    <% } else { %>
+      <div class="orders-list">
+        <% orders.forEach(function(o){ %>
+        <a href="/orders/<%= o.id %>" class="order-card">
+          <div class="order-card-top">
+            <span class="order-no"><%= o.order_number %></span>
+            <span class="status-badge status-<%= o.status.toLowerCase() %>"><%= o.status %></span>
+          </div>
+          <div class="order-card-meta">
+            <span><%= o.created_at %></span>
+            <span class="order-total">&#8377;<%= o.total.toLocaleString('en-IN') %></span>
+          </div>
+          <span class="order-view">View details &rarr;</span>
+        </a>
+        <% }) %>
+      </div>
+    <% } %>
+  </main>
+  <%- include('../partials/footer') %>
+  <script src="/js/main.js"></script>
+</body>
+</html>

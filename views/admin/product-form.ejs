@@ -1,0 +1,50 @@
+<% const pageTitle = product && product.id ? 'Edit Product' : 'Add Product'; %>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= pageTitle %> | MarketSquare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <%- include('../partials/header', { pageTitle }) %>
+  <main class="container">
+    <% if (error && error.length) { %>
+      <div class="alert alert-error"><% error.forEach(function(m){ %><p><%= m %></p><% }) %></div>
+    <% } %>
+
+    <a href="/admin/products" class="back-link">&larr; Back to Products</a>
+    <div class="auth-card" style="max-width:640px">
+      <h1><%= product && product.id ? 'Edit Product' : 'Add Product' %></h1>
+      <form action="<%= product && product.id ? '/admin/products/edit/' + product.id : '/admin/products/add' %>" method="POST" class="auth-form">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <label>Name
+          <input type="text" name="name" value="<%= typeof product !== 'undefined' && product ? product.name : '' %>" required>
+        </label>
+        <label>Description
+          <textarea name="description" rows="4" required><%= typeof product !== 'undefined' && product ? product.description : '' %></textarea>
+        </label>
+        <label>Image URL
+          <input type="text" name="image" value="<%= typeof product !== 'undefined' && product ? product.image : '' %>" required placeholder="https://...">
+        </label>
+        <label>Category
+          <input type="text" name="category" value="<%= typeof product !== 'undefined' && product ? product.category : '' %>" required>
+        </label>
+        <div class="form-row">
+          <label>Price (&#8377;)
+            <input type="number" name="price" step="0.01" min="0" value="<%= typeof product !== 'undefined' && product ? product.price : '' %>" required>
+          </label>
+          <label>Stock
+            <input type="number" name="stock" min="0" step="1" value="<%= typeof product !== 'undefined' && product ? product.stock : '' %>" required>
+          </label>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block"><%= product && product.id ? 'Update Product' : 'Add Product' %></button>
+      </form>
+    </div>
+  </main>
+  <%- include('../partials/footer') %>
+</body>
+</html>

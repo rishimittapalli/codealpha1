@@ -1,0 +1,77 @@
+<% const pageTitle = 'Shopping Cart'; %>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopping Cart | MarketSquare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <%- include('../partials/header', { pageTitle }) %>
+  <main class="container">
+    <% if (success && success.length) { %>
+      <div class="alert alert-success"><% success.forEach(function(m){ %><p><%= m %></p><% }) %></div>
+    <% } %>
+    <% if (error && error.length) { %>
+      <div class="alert alert-error"><% error.forEach(function(m){ %><p><%= m %></p><% }) %></div>
+    <% } %>
+
+    <h1 class="page-head">Shopping Cart</h1>
+
+    <% if (items.length === 0) { %>
+      <div class="empty-state">
+        <div class="empty-icon">&#128722;</div>
+        <h3>Your cart is empty</h3>
+        <p>Browse the store and add some products to get started.</p>
+        <a href="/products" class="btn btn-primary">Start Shopping</a>
+      </div>
+    <% } else { %>
+      <form action="/cart/update" method="POST" class="cart-form">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <div class="cart-list">
+          <% items.forEach(function(item){ %>
+          <div class="cart-row">
+            <img src="<%= item.product.image %>" alt="<%= item.product.name %>" class="cart-thumb" />
+            <div class="cart-info">
+              <a href="/product/<%= item.product.id %>" class="cart-name"><%= item.product.name %></a>
+              <span class="cart-price">&#8377;<%= item.product.price.toLocaleString('en-IN') %></span>
+            </div>
+            <div class="cart-qty">
+              <input type="hidden" name="items[][productId]" value="<%= item.product.id %>">
+              <input type="number" name="items[][quantity]" value="<%= item.quantity %>" min="0" max="<%= item.product.stock %>" class="qty-input">
+            </div>
+            <div class="cart-line-total">&#8377;<%= item.lineTotal.toLocaleString('en-IN') %></div>
+            <form action="/cart/remove" method="POST" class="cart-remove-form">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <input type="hidden" name="productId" value="<%= item.product.id %>">
+              <button type="submit" class="btn-link-danger" aria-label="Remove item">&times;</button>
+            </form>
+          </div>
+          <% }) %>
+        </div>
+
+        <div class="cart-summary">
+          <div class="cart-total">
+            <span>Total</span>
+            <span class="cart-total-amount">&#8377;<%= total.toLocaleString('en-IN') %></span>
+          </div>
+          <div class="cart-actions">
+            <button type="submit" class="btn btn-outline">Update Cart</button>
+            <a href="/products" class="btn btn-ghost">Continue Shopping</a>
+            <% if (user) { %>
+              <a href="/checkout" class="btn btn-primary">Checkout</a>
+            <% } else { %>
+              <a href="/login" class="btn btn-primary">Login to Checkout</a>
+            <% } %>
+          </div>
+        </div>
+      </form>
+    <% } %>
+  </main>
+  <%- include('../partials/footer') %>
+  <script src="/js/main.js"></script>
+</body>
+</html>

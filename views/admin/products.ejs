@@ -1,0 +1,56 @@
+<% const pageTitle = 'Manage Products'; %>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manage Products | MarketSquare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <%- include('../partials/header', { pageTitle }) %>
+  <main class="container">
+    <% if (success && success.length) { %>
+      <div class="alert alert-success"><% success.forEach(function(m){ %><p><%= m %></p><% }) %></div>
+    <% } %>
+    <% if (error && error.length) { %>
+      <div class="alert alert-error"><% error.forEach(function(m){ %><p><%= m %></p><% }) %></div>
+    <% } %>
+
+    <div class="admin-head">
+      <h1>Manage Products</h1>
+      <a href="/admin/products/add" class="btn btn-primary btn-sm">+ Add Product</a>
+    </div>
+
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr><th>Image</th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+          <% products.forEach(function(p){ %>
+          <tr>
+            <td><img src="<%= p.image %>" alt="<%= p.name %>" class="admin-thumb"></td>
+            <td><%= p.name %></td>
+            <td><%= p.category %></td>
+            <td>&#8377;<%= p.price.toLocaleString('en-IN') %></td>
+            <td><%= p.stock %></td>
+            <td class="admin-actions">
+              <a href="/admin/products/edit/<%= p.id %>" class="btn btn-outline btn-xs">Edit</a>
+              <form action="/admin/products/delete/<%= p.id %>" method="POST" class="inline-form"
+                    onsubmit="return confirm('Delete this product?');">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <button type="submit" class="btn btn-danger btn-xs">Delete</button>
+              </form>
+            </td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </main>
+  <%- include('../partials/footer') %>
+</body>
+</html>

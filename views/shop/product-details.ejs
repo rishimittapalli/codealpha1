@@ -1,0 +1,68 @@
+<% const pageTitle = product.name; %>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= product.name %> | MarketSquare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <%- include('../partials/header', { pageTitle }) %>
+  <main class="container">
+    <% if (success && success.length) { %>
+      <div class="alert alert-success"><% success.forEach(function(m){ %><p><%= m %></p><% }) %></div>
+    <% } %>
+    <% if (error && error.length) { %>
+      <div class="alert alert-error"><% error.forEach(function(m){ %><p><%= m %></p><% }) %></div>
+    <% } %>
+
+    <a href="/products" class="back-link">&larr; Back to products</a>
+
+    <div class="product-detail">
+      <div class="product-detail-image">
+        <img src="<%= product.image %>" alt="<%= product.name %>" />
+        <% if (product.stock === 0) { %>
+          <span class="stock-tag stock-out">Out of stock</span>
+        <% } else if (product.stock <= 5) { %>
+          <span class="stock-tag stock-low">Only <%= product.stock %> left</span>
+        <% } %>
+      </div>
+      <div class="product-detail-info">
+        <span class="product-category"><%= product.category %></span>
+        <h1><%= product.name %></h1>
+        <p class="product-detail-price">&#8377;<%= product.price.toLocaleString('en-IN') %></p>
+        <div class="product-detail-desc">
+          <h3>Description</h3>
+          <p><%= product.description %></p>
+        </div>
+        <div class="stock-info">
+          <% if (product.stock > 0) { %>
+            <span class="stock-ok">In stock: <%= product.stock %> available</span>
+          <% } else { %>
+            <span class="stock-out">Currently out of stock</span>
+          <% } %>
+        </div>
+
+        <% if (product.stock > 0) { %>
+        <form action="/cart/add" method="POST" class="add-cart-detail">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <input type="hidden" name="productId" value="<%= product.id %>">
+          <label class="qty-label">Quantity
+            <input type="number" name="quantity" value="1" min="1" max="<%= product.stock %>" class="qty-input" id="qtyInput">
+          </label>
+          <button type="submit" class="btn btn-primary">Add to Cart</button>
+          <a href="/cart" class="btn btn-outline">View Cart</a>
+        </form>
+        <% } else { %>
+          <button type="button" class="btn btn-disabled" disabled>Out of stock</button>
+        <% } %>
+      </div>
+    </div>
+  </main>
+  <%- include('../partials/footer') %>
+  <script src="/js/main.js"></script>
+</body>
+</html>
